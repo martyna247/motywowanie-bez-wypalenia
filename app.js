@@ -51,11 +51,10 @@ checklistQuestions.forEach((q,i)=>{
 });
 document.getElementById("reset-checklist").addEventListener("click",()=>checklist.querySelectorAll("input").forEach(el=>el.checked=false));
 const bibliography=document.getElementById("bibliography-list");
-references.forEach(([description,url,label,alternative,alternativeLabel])=>{
+references.forEach(([authors,title,publication])=>{
  const item=document.createElement("li");
- item.append(document.createTextNode(description+" "));
- const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=label;item.append(link);
- if(alternative){item.append(document.createTextNode(" · "));const p=document.createElement("a");p.href=alternative;p.target="_blank";p.rel="noopener noreferrer";p.textContent=alternativeLabel;item.append(p);}
+ const citationTitle=document.createElement("cite");citationTitle.textContent=title;
+ item.append(document.createTextNode(authors+", "),citationTitle,document.createTextNode((title.endsWith("?")?" ":", ")+publication+"."));
  bibliography.append(item);
 });
 document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();const main=document.getElementById("main");main.focus({preventScroll:true});main.scrollIntoView({block:"start",behavior:"instant"});});
